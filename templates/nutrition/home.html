@@ -1,0 +1,9 @@
+{% extends 'nutrition/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="text-center mt-5">
+  <h1>Welcome to the Student Health & Meal Planner</h1>
+  <p class="lead">Track student BMI and suggest personalized meals based on ingredients.</p>
+  <a href="{% url 'student_list' %}" class="btn btn-success btn-lg mt-3">View Students</a>
+</div>
+{% endblock %}

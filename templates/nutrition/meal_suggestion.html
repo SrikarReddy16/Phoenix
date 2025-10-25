@@ -1,0 +1,30 @@
+{% extends 'nutrition/base.html' %}
+
+{% block title %}Meal Suggestion{% endblock %}
+
+{% block content %}
+<div class="card p-4">
+  <h3>Meal Suggestion for {{ student.name }}</h3>
+  <p><strong>BMI:</strong> {{ student.bmi }} ({{ goal }})</p>
+  <p><strong>Meal Calorie Target:</strong> {{ meal_calories_target }} kcal</p>
+
+  <h4>Ingredients & Quantities</h4>
+  <ul>
+    {% for ing, g in ingredients_grams.items %}
+      <li>{{ ing|title }}: {{ g }} g</li>
+    {% endfor %}
+  </ul>
+
+  <h4>Nutrient Summary</h4>
+  <ul>
+    <li>Calories: {{ nutrient_summary.calories }} kcal</li>
+    <li>Protein: {{ nutrient_summary.protein }} g</li>
+    <li>Fat: {{ nutrient_summary.fat }} g</li>
+    <li>Carbohydrates: {{ nutrient_summary.carbs }} g</li>
+  </ul>
+
+  {% if missing_ingredients %}
+    <p class="text-warning"><strong>Missing Ingredients:</strong> {{ missing_ingredients|join:", " }}</p>
+  {% endif %}
+</div>
+{% endblock %}

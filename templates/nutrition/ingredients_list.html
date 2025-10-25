@@ -1,0 +1,21 @@
+{% extends 'nutrition/base.html' %}
+{% block title %}Ingredients{% endblock %}
+{% block content %}
+<h3 class="mb-4">Available Ingredients</h3>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>Name</th><th>Calories (100g)</th><th>Protein</th><th>Fat</th><th>Carbs</th></tr>
+  </thead>
+  <tbody>
+  {% for ingredient in ingredients %}
+    <tr>
+      <td>{{ ingredient.name }}</td>
+      <td>{{ ingredient.calories }}</td>
+      <td>{{ ingredient.protein }}</td>
+      <td>{{ ingredient.fat }}</td>
+      <td>{{ ingredient.carbohydrates }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
